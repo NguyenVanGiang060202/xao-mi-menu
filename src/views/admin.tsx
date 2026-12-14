@@ -307,6 +307,7 @@ function PreviewPanel({ mode, appearance, dishes }: { mode: "phone" | "desktop";
       <span className="rounded-full bg-emerald-100 px-2.5 py-1.5 text-emerald-900">GrabFood</span>
       <span className="rounded-full bg-amber-100 px-2.5 py-1.5 text-amber-900">beFood</span>
       <span className="rounded-full bg-cyan-100 px-2.5 py-1.5 text-cyan-900">Xanh SM Ngon</span>
+      <span className="rounded-full bg-orange-100 px-2.5 py-1.5 text-orange-900">ShopeeFood</span>
     </div>
     <div className="admin-preview-dishes grid gap-2">
       {dishes.map(dish => <div key={dish.id} className="flex min-w-0 items-center gap-2 rounded-xl border border-border bg-card p-2">

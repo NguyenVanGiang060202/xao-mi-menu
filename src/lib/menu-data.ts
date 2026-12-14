@@ -1,4 +1,4 @@
-export type Channel = "shop" | "grab" | "be" | "xanh";
+export type Channel = "shop" | "grab" | "be" | "xanh" | "shopee";
 type ThemePreset = { title: string; greeting: string; eyebrow: string; accent: string; background: string; motif: string };
 
 export type Dish = {

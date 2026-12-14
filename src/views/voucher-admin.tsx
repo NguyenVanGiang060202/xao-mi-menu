@@ -31,6 +31,7 @@ const channelHelp: Record<VoucherChannel, string> = {
   xanh: "Hiện ở tab Xanh SM Ngon.",
   grab: "Hiện ở tab GrabFood.",
   be: "Hiện ở tab beFood.",
+  shopee: "Hiện ở tab ShopeeFood.",
 };
 
 function toForm(channel: VoucherChannel, voucher: Voucher): VoucherForm {

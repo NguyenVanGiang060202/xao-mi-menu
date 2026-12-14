@@ -36,24 +36,11 @@ export function withVerifiedGrabPrices(dish: PlatformDraftDish): PlatformDraftDi
 }
 
 export function completeGrabMenu(source: readonly PlatformDraftDish[], beDishes: readonly PlatformDraftDish[]): PlatformDraftDish[] {
-  const dishes = source.map(dish => {
+  return source.map(dish => {
     const localized = withVerifiedGrabPrices(localizeGrabDish(dish, beDishes));
     const { supplementedFrom, ...rest } = localized;
     return rest;
   });
-  const names = new Set(dishes.map(dish => dishNameKey(dish.name)));
-  for (const dish of beDishes) {
-    const key = dishNameKey(dish.name);
-    if (names.has(key)) continue;
-    names.add(key);
-    dishes.push({
-      ...dish,
-      id: `be-fallback-${dish.id}`,
-      price: null,
-      originalPrice: undefined,
-    });
-  }
-  return dishes;
 }
 
 export function parseGrabMenu(value: unknown, native = false): PlatformDraftDish[] {

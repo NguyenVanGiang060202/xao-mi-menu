@@ -17,7 +17,7 @@ export type Store = PlatformSnapshots & {
   vouchers: VoucherMap;
   platformFees: PlatformFeeMap;
 };
-const emptyVouchers = (): VoucherMap => ({ shop: [], xanh: [], grab: [], be: [] });
+const emptyVouchers = (): VoucherMap => ({ shop: [], xanh: [], grab: [], be: [], shopee: [] });
 const defaults: Store = { dishes: seedMenus.shop, shop: { branch: "", hours: "" }, appearance: defaultAppearance, draft: null, seasonSchedules: [], vouchers: emptyVouchers(), platformFees: emptyPlatformFees };
 const shopPhotos = new Map(seedMenus.shop.map(dish => [dish.id, dish.image]));
 function database() {

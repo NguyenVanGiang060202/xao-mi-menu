@@ -13,7 +13,7 @@ import { contactName, facebookUrl, zaloNumber, zaloUrl } from "@/lib/contact";
 import { VoucherList } from "@/components/voucher-list";
 import { trackingCategories, trackingScrollLevels, type TrackingEvent } from "@/lib/tracking-data";
 import { isTrackingOptedOut } from "@/lib/tracking-optout";
-const channelNames: Record<Channel, string> = { shop: "Menu quán", grab: "GrabFood", be: "beFood", xanh: "Xanh SM Ngon" };
+const channelNames: Record<Channel, string> = { shop: "Menu quán", grab: "GrabFood", be: "beFood", xanh: "Xanh SM Ngon", shopee: "ShopeeFood" };
 const categoryIcons: Record<string, typeof Soup> = {
   Combo: Layers,
   "Mì xào": Soup,
@@ -31,6 +31,7 @@ const channelStyles: Record<Channel, string> = {
   grab: "menu-channel-grab",
   be: "menu-channel-be",
   xanh: "menu-channel-xanh",
+  shopee: "menu-channel-shopee",
 };
 const compactShopDays = { weekday: "T2 – T6", weekend: "T7 – CN" } as const;
 
@@ -61,7 +62,7 @@ export function MenuPage({
   shop,
   trackTraffic = false,
   initialChannel = "xanh",
-  channelOrder = ["xanh", "be", "grab"],
+  channelOrder = ["xanh", "be", "grab", "shopee"],
 }: MenuPageProps) {
   const [channel, setChannel] = useState<Channel>(initialChannel);
   const [category, setCategory] = useState("Tất cả");
@@ -227,9 +228,9 @@ export function MenuPage({
 
       <div ref={navigationMarker} className="-mb-px h-px" aria-hidden="true" />
       <section className="menu-navigation sticky top-0 z-30" data-stuck={navigationStuck}>
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          {channelOrder.length > 0 && <div className="flex w-full min-w-0 flex-wrap items-center gap-2 sm:w-auto sm:gap-3" role="tablist" aria-label="Chọn nơi đặt món">
-            {channelOrder.map((key) => <Button key={key} role="tab" aria-selected={channel === key} variant="ghost" onClick={() => selectChannel(key)} className={`menu-channel-tab ${channelStyles[key]} h-11 flex-1 rounded-xl px-2 text-xs font-bold sm:flex-none sm:px-5 sm:text-sm`}><span>{channelNames[key]}</span></Button>)}
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 md:flex-row md:items-center md:justify-between sm:px-8">
+          {channelOrder.length > 0 && <div className="grid w-full min-w-0 grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-2.5 lg:gap-3" role="tablist" aria-label="Chọn nơi đặt món">
+            {channelOrder.map((key) => <Button key={key} role="tab" aria-selected={channel === key} variant="ghost" onClick={() => selectChannel(key)} className={`menu-channel-tab ${channelStyles[key]} h-11 rounded-xl px-2 text-xs font-bold sm:px-4 lg:px-5 sm:text-sm`}><span>{channelNames[key]}</span></Button>)}
           </div>}
           <div className="flex w-full gap-2 sm:w-auto">
             <a href={order.url} target="_blank" rel="noreferrer"
@@ -264,7 +265,7 @@ export function MenuPage({
           </div>
           <SeasonSticker theme={theme} category={group.name} movable />
           <div className="menu-category-items grid sm:grid-cols-2">
-            {group.dishes.map(dish => <DishRow key={dish.id} dish={dish} channel={channel} onPriceClick={(event) => trackLink(event, dish.supplementedFrom === "be" ? "be" : "grab_price")} />)}
+            {group.dishes.map(dish => <DishRow key={dish.id} dish={dish} channel={channel} onPriceClick={(event) => trackLink(event, channel === "grab" ? "grab_price" : channel === "shop" ? "maps" : channel)} />)}
           </div>
         </section>) : <div className="mb-8 rounded-3xl border border-dashed border-primary/25 bg-card py-12 text-center text-sm text-muted-foreground">{menu.length ? "Chưa tìm thấy món phù hợp." : "Menu quán đang được cập nhật."}{!menu.length && <div className="mt-3 flex justify-center gap-3"><Button variant="outline" onClick={() => selectChannel("grab")}>Xem menu GrabFood</Button><Button variant="outline" onClick={() => selectChannel("be")}>Xem menu beFood</Button></div>}</div>}
         </div>

@@ -27,6 +27,7 @@ export function getPublicMenu(store: Store, now: number) {
       grab: grabMenu.map(withSharedTags),
       be: withBePhotos(store.beMenu?.dishes ?? beSnapshot).map(withSharedTags),
       xanh: withBePhotos(store.xanhMenu?.dishes ?? beSnapshot).map(withSharedTags),
+      shopee: withBePhotos(store.shopeeMenu?.dishes ?? beSnapshot).map(withSharedTags),
     },
   };
 }

@@ -9,7 +9,7 @@ import type { NotifyAdmin } from "@/components/admin-toast";
 import { platformMenus, type Platform, type PlatformFeeMap } from "@/lib/catalog";
 import { updatePlatformFees } from "@/app/actions";
 
-const platforms = ["xanh", "be", "grab"] as const;
+const platforms = ["xanh", "be", "grab", "shopee"] as const;
 type Field = "delivery" | "service" | "smallOrderThreshold" | "smallOrderFee";
 type Draft = Record<Platform, Record<Field, string>>;
 
@@ -82,7 +82,7 @@ export function PlatformFees({ fees, notify }: { fees: PlatformFeeMap; notify: N
       </div>
       <Button disabled={busy} onClick={() => void save()}><Save size={15} aria-hidden="true" />{busy ? "Đang lưu…" : "Lưu phí ước tính"}</Button>
     </div>
-    <div className="grid gap-3 lg:grid-cols-3">
+    <div className="grid gap-3 lg:grid-cols-2 xl:grid-cols-4">
       {platforms.map(platform => <fieldset key={platform} className="min-w-0 rounded-xl border border-border p-3">
         <legend className="px-1 text-sm font-bold">{platformMenus[platform].label}</legend>
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">

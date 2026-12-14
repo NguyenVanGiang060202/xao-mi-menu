@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     "Xanh SM Ngon",
     "GrabFood",
     "beFood",
+    "ShopeeFood",
   ],
   authors: [{ name: siteName, url: siteUrl }],
   creator: siteName,

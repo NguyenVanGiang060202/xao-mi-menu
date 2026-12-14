@@ -3,6 +3,7 @@ export const trackingChannels = [
   { event: "grab", label: "GrabFood" },
   { event: "be", label: "beFood" },
   { event: "xanh", label: "Xanh SM Ngon" },
+  { event: "shopee", label: "ShopeeFood" },
 ] as const;
 
 export const trackingMenuTabs = [
@@ -10,6 +11,7 @@ export const trackingMenuTabs = [
   { id: "grab", label: "GrabFood" },
   { id: "be", label: "beFood" },
   { id: "xanh", label: "Xanh SM Ngon" },
+  { id: "shopee", label: "ShopeeFood" },
 ] as const;
 
 export const trackingCategories = [

@@ -437,6 +437,7 @@
 .menu-channel-grab { --channel-color: #007943; --channel-tint: #e1f5e9; --channel-text: #fff; }
 .menu-channel-be { --channel-color: #ffd23c; --channel-tint: #fff4c5; --channel-text: #302508; }
 .menu-channel-xanh { --channel-color: #54dfcf; --channel-tint: #e1faf6; --channel-text: #103f39; }
+.menu-channel-shopee { --channel-color: #ee4d2d; --channel-tint: #ffeae5; --channel-text: #fff; }
 
 .menu-channel-heading {
   width: fit-content;

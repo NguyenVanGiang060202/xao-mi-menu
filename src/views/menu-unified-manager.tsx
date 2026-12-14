@@ -20,7 +20,7 @@ import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { dishTagPresets, formatPrice, getDishTags } from "@/lib/menu-data";
 import { groupMenu } from "@/lib/menu-order";
-import { dishNameKey, platformMenus, type MenuDish, type Platform, type PlatformDraftDish } from "@/lib/catalog";
+import { platformMenus, type MenuDish, type Platform, type PlatformDraftDish } from "@/lib/catalog";
 import type { Store } from "@/lib/store";
 import type { PublicMenu } from "@/lib/public-menu";
 import type { NotifyAdmin } from "@/components/admin-toast";
@@ -36,6 +36,7 @@ const menuTabs: { key: MenuTabKey; label: string; badgeColor: string }[] = [
   { key: "grab", label: "GrabFood", badgeColor: "bg-emerald-600 text-white" },
   { key: "be", label: "beFood", badgeColor: "bg-amber-500 text-white" },
   { key: "xanh", label: "Xanh SM Ngon", badgeColor: "bg-cyan-600 text-white" },
+  { key: "shopee", label: "ShopeeFood", badgeColor: "bg-orange-600 text-white" },
 ];
 const syncTime = new Intl.DateTimeFormat("vi-VN", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
 
@@ -102,25 +103,6 @@ export function MenuUnifiedManager({
   // Baseline dishes cho từng sàn
   function getPlatformBaseline(platform: Platform): PlatformDraftDish[] {
     const snapshot = store[platformMenus[platform].key];
-    if (platform === "grab") {
-      const source = snapshot?.dishes ?? publicMenu.menus.grab;
-      const beDishes = store.beMenu?.dishes ?? publicMenu.menus.be;
-      const names = new Set(source.map(dish => dishNameKey(dish.name)));
-      const supplemented: PlatformDraftDish[] = [];
-      for (const dish of beDishes) {
-        const key = dishNameKey(dish.name);
-        if (!names.has(key)) {
-          names.add(key);
-          supplemented.push({
-            ...dish,
-            id: `be-fallback-${dish.id}`,
-            price: null,
-            originalPrice: undefined,
-          });
-        }
-      }
-      return [...source, ...supplemented];
-    }
     if (snapshot?.dishes) return snapshot.dishes;
     return publicMenu.menus[platform] ?? [];
   }
@@ -267,7 +249,8 @@ export function MenuUnifiedManager({
         currentShop,
       ]);
       setPlatformDrafts(current => ({ ...current, [platform]: preserved }));
-      notify(`Đã lấy ${result.dishes.length} món từ ${platformMenus[platform].label} (đã giữ lại các nhãn món). Kiểm tra rồi bấm Lưu ${platformMenus[platform].label}.`, "success");
+      const sourceLabel = platform === "grab" ? "GrabFood" : "beFood";
+      notify(`Đã lấy ${result.dishes.length} món từ ${sourceLabel} cho ${platformMenus[platform].label} (đã giữ lại các nhãn món). Kiểm tra giá rồi bấm Lưu ${platformMenus[platform].label}.`, "success");
     } catch {
       notify(`Không lấy được thực đơn ${platformMenus[platform].label}. Hãy thử lại.`, "error");
     } finally {
@@ -457,7 +440,11 @@ export function MenuUnifiedManager({
               onClick={() => void syncPlatform(activeTab)}
             >
               <RefreshCw size={15} className={syncingPlatform === activeTab ? "animate-spin" : ""} />
-              {syncingPlatform === activeTab ? "Đang đồng bộ…" : `Đồng bộ từ ${currentTabLabel}`}
+              {syncingPlatform === activeTab
+                ? "Đang đồng bộ…"
+                : activeTab === "grab"
+                  ? "Đồng bộ từ GrabFood"
+                  : "Đồng bộ từ beFood"}
             </Button>
           )}
 

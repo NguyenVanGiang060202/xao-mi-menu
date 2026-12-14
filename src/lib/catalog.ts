@@ -6,6 +6,7 @@ export const platformMenus = {
   grab: { label: "GrabFood", key: "grabMenu" },
   be: { label: "beFood", key: "beMenu" },
   xanh: { label: "Xanh SM Ngon", key: "xanhMenu" },
+  shopee: { label: "ShopeeFood", key: "shopeeMenu" },
 } as const;
 export type Platform = keyof typeof platformMenus;
 export type PlatformDraftDish = Omit<MenuDish, "price"> & { price: number | null; supplementedFrom?: "be"; textSource?: "grab" };
@@ -27,6 +28,12 @@ const grabVietnameseNames: Record<string, string> = {
   "stir-fried noodles with beef + peach tea": "Mì xào bò + trà đào",
   "beef and egg mixed noodles + peach tea": "Mì trộn bò trứng + trà đào",
   "beef and egg mixed noodles + lemon tea": "Mì trộn bò trứng + trà chanh",
+  "beef egg mixed noodles + soup": "Mì trộn bò trứng + nước",
+  "tamarind tea": "Trà me",
+  "beef": "Thịt bò",
+  "extra noodles": "Mì thêm",
+  "sausage": "Xúc xích",
+  "fried egg": "Trứng chiên",
   "pepsi cup": "Pepsi ly",
   "peach tea": "Trà đào",
   "lemon tea": "Trà chanh",
@@ -37,6 +44,8 @@ const grabVietnameseCategories: Record<string, string> = {
   "mixed noodles": "Mì trộn",
   "beverage": "Đồ uống",
   "best-selling combo": "Combo bán chạy",
+  "combo to try": "Combo nên thử",
+  "extra dish": "Món thêm",
   "mì xào": "Mì xào",
   "mì trộn": "Mì trộn",
   "nước giải khát": "Đồ uống",
@@ -62,13 +71,14 @@ export function localizeGrabDish<T extends DishText & { category: string; textSo
   };
 }
 export type Appearance = { theme: ThemeName; greeting: string; accent: string; background: string; image: string; logo: string };
-export const voucherChannels = ["shop", "xanh", "grab", "be"] as const;
+export const voucherChannels = ["shop", "xanh", "grab", "be", "shopee"] as const;
 export type VoucherChannel = (typeof voucherChannels)[number];
 export const voucherChannelLabels: Record<VoucherChannel, string> = {
   shop: "Menu quán",
   xanh: "Xanh SM Ngon",
   grab: "GrabFood",
   be: "beFood",
+  shopee: "ShopeeFood",
 };
 export type VoucherDiscount =
   | { kind: "percent"; value: number; maxDiscount?: number }
@@ -94,6 +104,7 @@ export const emptyPlatformFees: PlatformFeeMap = {
   xanh: { delivery: 0, service: 0, smallOrderThreshold: 0, smallOrderFee: 0 },
   grab: { delivery: 0, service: 0, smallOrderThreshold: 0, smallOrderFee: 0 },
   be: { delivery: 0, service: 0, smallOrderThreshold: 0, smallOrderFee: 0 },
+  shopee: { delivery: 0, service: 0, smallOrderThreshold: 0, smallOrderFee: 0 },
 };
 type Hours = { open: string; close: string };
 export type ShopInfo = { branch: string; hours: string; schedule?: { weekday: Hours; weekend: Hours } };
@@ -115,6 +126,7 @@ export const channels = {
   shop: { branch: "", hours: "", url: "" },
   grab: { branch: "Nguyễn Duy Trinh", hours: "", url: "https://app.grab.com/s/e1LKbfi0" },
   be: { branch: "Đường Số 2 · 28A1 Đường Số 2, Phường Bình Trưng, Hồ Chí Minh", hours: "T2–T6 09:00–23:59 · T7–CN 18:00–23:59", url: "https://begroup.onelink.me/ZOqn/0w83hab9" },
+  shopee: { url: "https://shopeefood.vn/u/oX7vGjY" },
 };
 const beRows = [
   ["14109301","Mì xào bò trứng + Pepsi ly","Combo",75000,80000],

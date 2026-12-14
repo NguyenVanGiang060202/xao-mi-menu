@@ -6,7 +6,7 @@ const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL
 export const siteUrl = configuredUrl.replace(/\/+$/, "");
 export const siteName = "Xào Mì!";
 export const siteTitle = "Xào Mì! · Thực đơn mì xào";
-export const siteDescription = "Mì nóng, nước mát. Mì xào bò, hải sản, combo và đồ uống tại Xào Mì! — đặt qua Xanh SM Ngon, GrabFood, beFood. 28A Đường số 2, Bình Trưng, TP.HCM.";
+export const siteDescription = "Mì nóng, nước mát. Mì xào bò, hải sản, combo và đồ uống tại Xào Mì! — đặt qua Xanh SM Ngon, GrabFood, beFood, ShopeeFood. 28A Đường số 2, Bình Trưng, TP.HCM.";
 export const siteOgImage = { url: "/og-image.png", width: 1200, height: 630, alt: "Xào Mì! — mì nóng, nước mát" };
 export const shopAddress = {
   street: "28A Đường số 2",

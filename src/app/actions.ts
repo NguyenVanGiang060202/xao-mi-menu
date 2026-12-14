@@ -58,7 +58,7 @@ export async function disconnectGrabFood() {
   return { ok: true as const, message: "Đã ngắt kết nối phiên GrabFood." };
 }
 
-const syncTargetSchema = z.enum(["grab", "be", "xanh"]);
+const syncTargetSchema = z.enum(["grab", "be", "xanh", "shopee"]);
 
 async function fetchPlatformMenu(platform: Platform, beDishes?: PlatformDraftDish[]): Promise<PlatformDraftDish[]> {
   if (platform !== "grab") return fetchBeMenu();
@@ -78,7 +78,7 @@ export async function previewPlatformMenu(value: unknown) {
     const store = await readStore();
     const rawDishes = await fetchPlatformMenu(platform, store.beMenu?.dishes);
     const published = store[platformMenus[platform].key];
-    const otherPlatforms = (["grab", "be", "xanh"] as const)
+    const otherPlatforms = (Object.keys(platformMenus) as Platform[])
       .filter(p => p !== platform)
       .map(p => store[platformMenus[p].key]?.dishes ?? []);
 
@@ -250,6 +250,7 @@ export async function updateVouchers(value: unknown) {
     xanh: z.array(voucherSchema).max(20),
     grab: z.array(voucherSchema).max(20),
     be: z.array(voucherSchema).max(20),
+    shopee: z.array(voucherSchema).max(20),
   }).safeParse(value);
   if (!parsed.success) return "Thông tin voucher không hợp lệ. Kiểm tra tiêu đề, mức giảm và mã.";
   await saveValue("vouchers", parsed.data);
@@ -270,6 +271,7 @@ export async function updatePlatformFees(value: unknown) {
     xanh: platformFeeSchema,
     grab: platformFeeSchema,
     be: platformFeeSchema,
+    shopee: platformFeeSchema,
   }).safeParse(value);
   if (!parsed.success) return "Phí ước tính không hợp lệ. Kiểm tra lại các con số.";
   await saveValue("platformFees", parsed.data);

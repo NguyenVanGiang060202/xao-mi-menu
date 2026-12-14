@@ -33,7 +33,7 @@ function InteractionBreakdown({ totals }: { totals: TrackingCounts }) {
       <h4 id="tracking-interactions" className="font-bold">Khách thao tác thế nào?</h4>
       <p className="mt-1 text-xs text-muted-foreground">Lượt chuyển vào từng tab, số lần chọn danh mục và kết quả tìm món trên tab đó.</p>
     </div>
-    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
       {trackingMenuTabs.map(({ id, label }) => <section key={id} className="rounded-xl border border-border p-3">
         <h5 className="mb-2 text-sm font-bold">{label}</h5>
         <dl className="grid grid-cols-[1fr_auto] gap-x-2 gap-y-1 text-xs tabular-nums">
@@ -183,7 +183,7 @@ export function AdminTracking() {
           </dl>
           {dailyPoints.length > 0 && <TrackingTrend points={dailyPoints.toReversed()} />}
           <h4 className="mt-6 text-sm font-bold">Lượt bấm theo kênh</h4>
-          <dl className="mt-2 grid grid-cols-2 gap-2 lg:grid-cols-4">
+          <dl className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
             {trackingChannels.map(({ event, label }) => <div key={event} className="rounded-lg border border-border px-3 py-2">
               <dt className="text-xs text-muted-foreground">{label}</dt>
               <dd className="text-lg font-extrabold tabular-nums">{numberFormat.format(totals[event] ?? 0)}</dd>
