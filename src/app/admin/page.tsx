@@ -22,7 +22,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ e
       <form action={login} className="grid gap-3">
         <label htmlFor="password" className="text-sm font-semibold">Mật khẩu quản trị</label>
         <input id="password" className="rounded-xl border border-input bg-card p-3" name="password" type="password" required autoComplete="current-password" />
-        {error && <p role="alert" className="rounded-lg bg-primary/10 p-3 text-sm text-primary">Không đăng nhập được. Kiểm tra mật khẩu và cấu hình quản trị.</p>}
+        {error && <p role="alert" className="rounded-lg bg-primary/10 p-3 text-sm text-primary">{error === "locked" ? "Bạn đã nhập sai mật khẩu quá nhiều lần. Vui lòng thử lại sau 15 phút." : "Không đăng nhập được. Kiểm tra mật khẩu và cấu hình quản trị."}</p>}
         <button className="rounded-xl bg-primary p-3 font-bold text-primary-foreground hover:bg-primary/90">Đăng nhập</button>
       </form>
     </div>

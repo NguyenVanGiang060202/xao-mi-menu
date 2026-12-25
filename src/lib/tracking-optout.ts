@@ -1,4 +1,19 @@
 export const OPTOUT_KEY = "xaomi_ignore_traffic";
+export const GEO_COOKIE = "xaomi_geo";
+
+const clientBotPattern = /bot|crawler|spider|headless|lighthouse|pagespeed|phantomjs|playwright|puppeteer|selenium/i;
+
+export function isForeignOrBotClient(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    if (document.cookie.includes(`${GEO_COOKIE}=OTHER`)) return true;
+    if (navigator.webdriver === true) return true;
+    if (clientBotPattern.test(navigator.userAgent)) return true;
+  } catch {
+    // Ignore browser access errors
+  }
+  return false;
+}
 
 export function isTrackingOptedOut(): boolean {
   if (typeof window === "undefined") return false;

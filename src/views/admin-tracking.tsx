@@ -164,6 +164,19 @@ export function AdminTracking() {
       </p>
     </div>
 
+    <div className="mt-3 rounded-xl border border-border bg-secondary/40 p-3 sm:p-4">
+      <p className="flex items-center gap-1.5 text-sm font-semibold">
+        <span>🛡️</span>
+        <span>Bảo mật &amp; Chống AI/Bot đang bật</span>
+      </p>
+      <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
+        <li>• Chặn bot AI/scraper (GPTBot, ClaudeBot, Bytespider, PerplexityBot...) và đường dẫn dò quét (<code className="font-mono">.env</code>, <code className="font-mono">wp-login.php</code>, <code className="font-mono">phpmyadmin</code>...) qua <code className="font-mono">proxy.ts</code> &amp; <code className="font-mono">robots.txt</code>.</li>
+        <li>• Chỉ ghi nhận thống kê từ Việt Nam (<code className="font-mono">VN</code>) và loại bỏ hoàn toàn bot trên cả Vercel Analytics lẫn hệ thống của quán.</li>
+        <li>• Bảo vệ trang <code className="font-mono">/admin</code> khỏi dò mật khẩu (tối đa 5 lần sai / 15 phút mỗi IP) và tự động loại trừ trình duyệt sau khi đăng nhập.</li>
+        <li>• Bật HTTP Security Headers (CSP, X-Frame-Options, nosniff, HSTS, Referrer-Policy, Permissions-Policy, noai/noimageai).</li>
+      </ul>
+    </div>
+
     <div className="mt-5" aria-busy={result === null}>
       {result === null ? <p className="text-sm text-muted-foreground" role="status">Đang tải thống kê…</p>
         : result === "error" ? <p className="text-sm text-destructive" role="alert">Chưa tải được thống kê. Hãy bấm làm mới để thử lại.</p>

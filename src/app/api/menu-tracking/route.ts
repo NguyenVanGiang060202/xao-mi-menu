@@ -1,19 +1,35 @@
 import type { NextRequest } from "next/server";
 import { isAdmin } from "@/lib/admin-auth";
 import { recordMenuEvents } from "@/lib/menu-tracking";
+import { getClientIp, getCountryCode, isAllowedCountry, isAnyBot, recordRateLimitHit } from "@/lib/security";
 import { trackingEvents, type TrackingEvent } from "@/lib/tracking-data";
 import { OPTOUT_KEY } from "@/lib/tracking-optout";
 
 const allowedEvents = new Set<string>(trackingEvents);
 
 export async function POST(request: NextRequest) {
-  if (request.headers.get("origin") !== request.nextUrl.origin) {
+  const secFetchSite = request.headers.get("sec-fetch-site");
+  if (
+    request.headers.get("origin") !== request.nextUrl.origin ||
+    (secFetchSite && secFetchSite !== "same-origin")
+  ) {
     return new Response(null, { status: 403 });
   }
 
   // Bỏ qua nếu thiết bị đã bật chế độ loại trừ qua cookie
   if (request.cookies.get(OPTOUT_KEY)?.value === "1") {
     return new Response(null, { status: 204 });
+  }
+
+  // Bỏ qua bot và truy cập ngoài Việt Nam để tránh làm sai lệch số liệu
+  const country = getCountryCode(request.headers);
+  if (isAnyBot(request.headers.get("user-agent")) || (country !== null && !isAllowedCountry(country))) {
+    return new Response(null, { status: 204 });
+  }
+
+  const rate = recordRateLimitHit(`track:${getClientIp(request.headers)}`, 40, 60_000);
+  if (!rate.allowed) {
+    return new Response(null, { status: 429, headers: { "Retry-After": String(rate.retryAfterSec) } });
   }
 
   const events = request.nextUrl.searchParams.getAll("event");

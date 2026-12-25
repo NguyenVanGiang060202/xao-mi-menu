@@ -1,6 +1,6 @@
 ﻿"use server";
 import { createHash } from "node:crypto";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { put } from "@vercel/blob";
@@ -15,6 +15,8 @@ import { themeNames } from "@/lib/menu-data";
 import { applyPlatformDishChanges, preserveDishTags } from "@/lib/platform-dish";
 import { readMenuTracking } from "@/lib/menu-tracking";
 import { trackingPeriods } from "@/lib/tracking-data";
+import { clearRateLimit, getClientIp, isRateLimited, recordRateLimitHit } from "@/lib/security";
+import { OPTOUT_KEY } from "@/lib/tracking-optout";
 
 async function requireAdmin() {
   if (!await isAdmin()) throw new Error("Bạn cần đăng nhập.");
@@ -100,11 +102,31 @@ export async function previewPlatformMenu(value: unknown) {
 }
 
 export async function login(form: FormData) {
+  const ip = getClientIp(await headers());
+  const rateKey = `admin-login:${ip}`;
+  const maxAttempts = 5;
+  const windowMs = 15 * 60 * 1000;
+
+  if (isRateLimited(rateKey, maxAttempts, windowMs).limited) {
+    redirect("/admin?error=locked");
+  }
+
   const password = process.env.ADMIN_PASSWORD;
-  if (!password || (process.env.NODE_ENV !== "development" && password.length < 12) || !equal(String(form.get("password") ?? ""), password)) redirect("/admin?error=1");
+  if (!password || (process.env.NODE_ENV !== "development" && password.length < 12) || !equal(String(form.get("password") ?? ""), password)) {
+    const hit = recordRateLimitHit(rateKey, maxAttempts, windowMs);
+    await new Promise((resolve) => setTimeout(resolve, 350));
+    redirect(hit.allowed ? "/admin?error=1" : "/admin?error=locked");
+  }
+
+  clearRateLimit(rateKey);
   const maxAge = 8 * 60 * 60;
-  (await cookies()).set(cookieName, signSession(Date.now() + maxAge * 1000), {
+  const jar = await cookies();
+  jar.set(cookieName, signSession(Date.now() + maxAge * 1000), {
     maxAge, httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "strict", path: "/",
+  });
+  // Tự động đánh dấu trình duyệt của admin để không tính vào thống kê
+  jar.set(OPTOUT_KEY, "1", {
+    maxAge: 365 * 24 * 60 * 60, httpOnly: false, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/",
   });
   redirect("/admin");
 }
